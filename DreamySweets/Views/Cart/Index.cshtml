@@ -1,0 +1,329 @@
+﻿@model IEnumerable<DreamySweets.Models.CartItemViewModel>
+@{
+    ViewBag.Title = "Giỏ Hàng";
+    decimal subtotal = Model.Sum(x => x.TotalPrice);
+
+    decimal discount = 0;
+    decimal finalAmount = subtotal;
+    string voucherError = "";
+
+    var currentVoucher = Session["CurrentVoucher"] as DreamySweets.Models.Voucher;
+
+    if (currentVoucher != null)
+    {
+        if (subtotal >= (currentVoucher.MinAmount ?? 0))
+        {
+            if (currentVoucher.IsPercent) 
+            {
+                discount = subtotal * (currentVoucher.DiscountValue / 100);
+                if (currentVoucher.MaxDiscountAmount > 0 && discount > currentVoucher.MaxDiscountAmount)
+                {
+                    discount = (decimal)currentVoucher.MaxDiscountAmount;
+                }
+            }
+            else 
+            {
+                discount = currentVoucher.DiscountValue;
+            }
+        }
+        else
+        {
+            voucherError = $"Đơn hàng chưa đủ tối thiểu {currentVoucher.MinAmount:N0}đ để dùng mã này.";
+            currentVoucher = null; 
+        }
+    }
+
+    finalAmount = subtotal - discount;
+    if (finalAmount < 0) { finalAmount = 0; }
+}
+
+<section class="main-content">
+    <div class="container">
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                @TempData["Success"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                @TempData["Error"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+
+       
+
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <a href="@Url.Action("List", "Products")">Tiếp Tục Mua Hàng →</a>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+
+        <div class="row g-4">
+            <aside class="col-12 col-lg-3">
+                <div class="cat-tree">
+                    <details open>
+                        <summary>Lọc theo Danh mục</summary>
+                        <div class="children filter-group">
+                            <label class="filter-option">
+                                <input type="checkbox" name="sweetbox" value="sweetbox" /> Sweetbox
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" name="banh-mousse" value="banh-mousse" /> Bánh Mousse
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" name="banh-donut" value="banh-donut" /> Bánh Donut
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" name="tiramisu" value="tiramisu" /> Tiramisu
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" name="cupcake" value="cupcake" /> Cupcake
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" name="banh-kem" value="banh-kem" /> Bánh kem
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" name="banh-flan-gato" value="banh-flan-gato" /> Bánh Flan Gato
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" name="banh-healthy" value="banh-healthy" /> Bánh Healthy
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" name="banh-nuong" value="banh-nuong" /> Bánh nướng/Bánh mì
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" name="do-uong" value="do-uong" /> Đồ uống
+                            </label>
+                        </div>
+                    </details>
+                    <details>
+                        <summary>Lọc theo Chủ đề</summary>
+                        <div class="children filter-group">
+                            <label class="filter-option">
+                                <input type="checkbox" name="chu-de" value="sinh-nhat" /> Sinh nhật
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" name="chu-de" value="le-hoi" /> Lễ hội
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" name="chu-de" value="tiec-tung" /> Tiệc tùng
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" name="chu-de" value="hang-ngay" /> Thưởng thức hàng ngày
+                            </label>
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary>Lọc theo Hương vị</summary>
+                        <div class="children filter-group">
+                            <label class="filter-option">
+                                <input type="checkbox" name="huong-vi" value="socola" /> Socola
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" name="huong-vi" value="trai-cay" /> Trái cây tươi
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" name="huong-vi" value="matcha" /> Trà xanh (Matcha)
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox" name="huong-vi" value="vanilla" /> Vanilla/Phô mai
+                            </label>
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary>Lọc theo Loại sản phẩm</summary>
+                        <div class="children filter-group">
+                            <label class="filter-option">
+                                <input type="radio" name="product-type" value="tat-ca" /> Tất cả loại
+                            </label>
+                            <label class="filter-option">
+                                <input type="radio" name="product-type" value="banh-ngot" /> Bánh ngọt
+                            </label>
+                            <label class="filter-option">
+                                <input type="radio" name="product-type" value="banh-man" /> Bánh mặn
+                            </label>
+                            <label class="filter-option">
+                                <input type="radio" name="product-type" value="banh-man" /> Đồ uống
+                            </label>
+                        </div>
+                    </details>
+                </div>
+
+                <div class="card shadow-sm mt-3">
+                    <div class="card-body">
+                        <h6 class="mb-2">Bộ lọc</h6>
+                        <form>
+                            <div class="mb-2">
+                                <label class="form-label">Khoảng giá</label>
+                                <select class="form-select" name="khoanggia">
+                                    <option value="-">Tất cả</option>
+                                    <option value="-300000"> &lt; 300k </option>
+                                    <option value="300000-600000"> 300-600k </option>
+                                    <option value="600000-"> &gt; 600k </option>
+                                </select>
+                            </div>
+                            <div class="mb-2">
+                                <label class="form-label">Tìm kiếm</label>
+                                <input class="form-control" placeholder="Tên sản phẩm..." name="kw" />
+                            </div>
+                            <hr />
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-brand btn-rounded">Tìm kiếm</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </aside>
+            <main class="col-12 col-lg-9">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h5 class="mb-3">Sản phẩm đã chọn</h5>
+                        <div class="table-responsive">
+                            <table class="table table-cart align-middle">
+                                @if (Model.Count() == 0)
+                                {
+                                    <div class="alert alert-light text-center py-5" role="alert">
+                                        <i class="fas fa-shopping-cart fa-3x mb-3 d-block opacity-50"></i>
+                                        <p class="fs-5 mb-3">Không có sản phẩm trong giỏ hàng</p>
+                                        <a href="@Url.Action("List", "Products")" class="btn btn-brand">
+                                            Tiếp tục mua hàng
+                                        </a>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <thead>
+                                        <tr>
+                                            <th style="width: 40%;">Sản phẩm</th>
+                                            <th>Số lượng</th>
+                                            <th>Đơn giá</th>
+                                            <th>Thành tiền</th>
+                                            <th></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+
+
+                                        @foreach (var item in Model)
+                                        {
+                                            <tr>
+                                                <td>
+                                                    <div class="d-flex align-items-center gap-3">
+                                                        <img src="/Content/assets/img/@item.MainImage"
+                                                             alt=""
+                                                             style="width: 80px; height: 80px; object-fit: cover; border-radius: 8px;" />
+
+                                                        <div>
+                                                            <div class="fw-semibold">
+                                                            </div>
+                                                            <div class="small text-muted">
+                                                                Danh mục: @item.Category
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </td>
+
+                                                <td>
+                                                    <form method="post" action="@Url.Action("UpdateQuantity")" class="d-inline">
+                                                        <input type="hidden" name="ProductId" value="@item.ProductId" />
+                                                        <div class="input-group input-group-sm" style="width: 120px;">
+                                                            <input type="number"
+                                                                   name="Quantity"
+                                                                   value="@item.Quantity"
+                                                                   min="1"
+                                                                   max="99"
+                                                                   class="form-control text-center"
+                                                                   style="height: 40px; font-size: 18px" />
+                                                        </div>
+
+                                                    </form>
+                                                </td>
+                                                <td>@item.UnitPrice.ToString("N0")₫</td>
+                                                <td>@item.TotalPrice.ToString("N0")₫</td>
+                                                <td>
+                                                    <form method="post" action="@Url.Action("RemoveFromCart")" class="d-inline">
+                                                        <input type="hidden" name="ProductId" value="@item.ProductId" />
+                                                        <button type="submit"
+                                                                class="btn btn-sm text-danger"
+                                                                onclick="return confirm('Bạn có chắc muốn xóa sản phẩm này?');">
+                                                            <i class="fas fa-trash"></i>
+                                                        </button>
+                                                    </form>
+                                                </td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                }
+                            </table>
+                        </div>
+                        <div class="card-body">
+                            <p class="mb-2 fw-bold">Voucher của Shop</p>
+
+                            <form action="@Url.Action("ApplyVoucher")" method="post" class="d-flex gap-2">
+                                <input type="text"
+                                       name="VoucherCode"
+                                       class="form-control"
+                                       placeholder="Nhập mã giảm giá"
+                                       required />
+                                <button type="submit" class="btn btn-brand text-nowrap">Áp dụng</button>
+                            </form>
+
+                            @if (TempData["VoucherMessage"] != null)
+                            {
+                                <div class="small mt-2 text-danger">@TempData["VoucherMessage"]</div>
+                            }
+                            @if (!string.IsNullOrEmpty(voucherError))
+                            {
+                                <div class="small mt-2 text-warning">@voucherError</div>
+                            }
+                            @if (currentVoucher != null)
+                            {
+                                <div class="small mt-2 text-success">
+                                    Đã áp dụng mã: <b>@currentVoucher.VoucherCode</b>
+                                    <a href="@Url.Action("RemoveVoucher", "Cart")" class="text-danger ms-2" style="text-decoration:none;">(Hủy)</a>
+                                </div>
+                            }
+                        </div>
+                        <div class="col-12 col-md-4 ms-auto">
+                            <div class="card shadow-sm">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between summary-line">
+                                        <span class="summary-label">Tạm tính</span>
+                                        <strong id="current-cart-total-display">@subtotal.ToString("N0")₫</strong>
+                                    </div>
+
+                                    <div class="d-flex justify-content-between summary-line text-accent">
+                                        <span class="summary-label">Voucher</span>
+                                        <strong id="discount-display">- @discount.ToString("N0")₫</strong>
+                                    </div>
+
+                                    <div class="text-muted small">
+                                        Phí gói: 0₫
+                                    </div>
+                                    <hr />
+
+                                    <div class="d-flex justify-content-between total-line">
+                                        <span class="summary-label fw-bold">Thành tiền</span>
+                                        <strong class="text-brand fs-5" id="final-total">@finalAmount.ToString("N0")₫</strong>
+                                    </div>
+
+                                    <a href="@Url.Action("CheckOut")" class="btn btn-brand w-100 btn-rounded mt-3">
+                                        Tiến hành thanh toán
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+        </div>
+        </main>
+    </div>
+    </div>
+</section>
+
+

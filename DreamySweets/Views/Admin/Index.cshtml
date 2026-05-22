@@ -1,0 +1,256 @@
+﻿@model IEnumerable<DreamySweets.Models.Product>
+
+@{
+    ViewBag.Title = "Index";
+}
+
+<section class="main-content">
+    <div class="container profile">
+        <div class="row g-4">
+            <aside class="col-12 col-lg-3">
+                <div class="cat-tree">
+                    <div class="card shadow-sm mt-3">
+                        <div class="card-body d-flex justify-content-center align-items-center flex-column">
+                            <div class="avatar-frame profile">
+                                <img src="~/Content/assets/img/avatar.jpg"
+                                     alt=""
+                                     class="avatar" />
+                            </div>
+                            <h2 class="title line-clamp break-all"
+                                id="username">
+                                Admin
+                            </h2>
+                        </div>
+                    </div>
+                    <details open>
+                        <summary>
+                            <span class="thumbnail-frame">
+                                <i class="fa-solid fa-chart-line"></i>
+                            </span>
+                            Dashboard
+                        </summary>
+                        <div class="children filter-group">
+                            <label class="filter-option">
+                                <a href="#!">Tổng quan</a>
+                            </label>
+                            <label class="filter-option">
+                                <a href="#!">Thống kê doanh thu</a>
+                            </label>
+                        </div>
+                    </details>
+                    <details>
+                        <summary>
+                            <span class="thumbnail-frame">
+                                <i class="fa-solid fa-user"></i>
+                            </span>
+                            Quản lý user
+                        </summary>
+                    </details>
+
+                    <details>
+                        <summary>
+                            <span class="thumbnail-frame">
+                                <i class="fas fa-birthday-cake"></i>.
+                            </span>
+                            Quản lý product
+                        </summary>
+                    </details>
+
+                    <details>
+                        <summary>
+                            <span class="thumbnail-frame">
+                                <i class="fa-solid fa-tag"></i>
+                            </span>
+                            <a href="/Home/Voucher">Quản lý voucher</a>
+                            
+                        </summary>
+                    </details>
+                    <details>
+                        <summary>
+                            <span class="thumbnail-frame">
+                                <i class="fas fa-shipping-fast"></i>
+                            </span>
+                            Quản lý đơn hàng
+                        </summary>
+                        <div class="children filter-group">
+                            <label class="filter-option">
+                                <a href="#!">Trạng thái đơn hàng</a>
+                            </label>
+                            <label class="filter-option">
+                                <a href="#!">Đơn hàng</a>
+                            </label>
+                            <label class="filter-option">
+                                <a href="#!">Thanh toán</a>
+                            </label>
+                            <label class="filter-option">
+                                <a href="#!">Giao hàng</a>
+                            </label>
+                        </div>
+                        <div class="card shadow-sm mt-3">
+                            <div class="card-body">
+                                <h6 class="mb-2">Bộ lọc</h6>
+                                <form>
+                                    <div class="mb-2">
+                                        <label class="form-label">Trạng thái đơn hàng</label>
+                                        <select class="form-select"
+                                                name="status">
+                                            <option value="-">
+                                                Tất cả
+                                            </option>
+                                            <option value="cho-xac-nhan">
+                                                Chờ xác nhận
+                                            </option>
+                                            <option value="cho-lay-hang">
+                                                Chờ lấy hàng
+                                            </option>
+                                            <option value="cho-giao-hang">
+                                                Chờ giao hàng
+                                            </option>
+                                            <option value="cho-giao-hang">
+                                                Đánh giá
+                                            </option>
+                                        </select>
+                                    </div>
+                                    <div class="mb-2">
+                                        <label class="form-label">Tìm kiếm</label>
+                                        <input class="form-control"
+                                               placeholder="Tên sản phẩm..."
+                                               name="kw" />
+                                    </div>
+                                    <hr />
+                                    <div class="d-grid">
+                                        <button type="submit"
+                                                class="btn btn-brand btn-rounded">
+                                            Tìm kiếm
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </details>
+
+                    <div class="card shadow-sm mt-3">
+                        <div class="card-body">
+                            <a class="dropdown-item logout"
+                               id="logout-btn"
+                               href="#">
+                                <span class="thumbnail-frame">
+                                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                                </span>
+                                <span>Đăng xuất</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+            <main class="col-12 col-lg-9">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <a class="btn btn-sm small create-btn d-flex justify-content-flex-start align-items-center"
+                           href="@Url.Action("Create", "Products")">
+                            <i class="fas fa-plus me-2"></i> Thêm mới
+                        </a>
+                        <div class="table-responsive">
+                            <table class="table table-cart">
+                                <thead>
+                                    <tr>
+                                        <th></th>
+                                        <th>Sản phẩm</th>
+                                        <th>Đơn giá</th>
+                                        <th>Mô tả</th>
+                                        <th>Trạng thái</th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody class="text-start">
+                                    @if (Model != null && Model.Any())
+                                    {
+                                        foreach (var item in Model)
+                                        {
+                                            <tr>
+                                                <td>
+                                                    <img src="~/Content/assets/img/@item.MainImage"
+                                                         alt="@item.ProdName"
+                                                         style="width: 50px; height: 50px; object-fit: cover; border-radius: 8px;" />
+                                                </td>
+
+                                                <td>
+                                                    <div class="fw-semibold">
+                                                        @item.ProdName
+                                                    </div>
+                                                    <div class="small text-muted">
+                                                        Mã SKU: @item.SKU
+                                                    </div>
+                                                </td>
+
+                                                <td>
+                                                    @item.Price.ToString("#,##0")₫
+                                                </td>
+
+                                                <td>
+                                                    <span class="text-truncate" style="max-width: 150px; display: inline-block;">
+                                                        @item.Description
+                                                    </span>
+                                                </td>
+
+                                                <td>
+                                                    <div class="badge-row">
+                                                        @if (item.IsActive)
+                                                        {
+                                                            <span class="badge-soft badge-new" style="color: green; background-color: #e6fffa;">Active</span>
+                                                        }
+                                                        else
+                                                        {
+                                                            <span class="badge-soft badge-hot" style="color: red; background-color: #fff5f5;">Inactive</span>
+                                                        }
+
+                                                        @if (item.Categories != null && item.Categories.Count > 0)
+                                                        {
+                                                            <span class="badge-text category-bakery">@item.Categories.FirstOrDefault().CatName</span>
+                                                        }
+                                                    </div>
+                                                </td>
+
+                                                <td>
+                                                    <a class="btn btn-sm small view-btn"
+                                                       href="@Url.Action("Details", "Products", new { id = item.ProductId })">
+                                                        <i class="fas fa-eye"></i>
+                                                    </a>
+                                                </td>
+
+                                                <td>
+                                                    <a class="btn btn-sm small edit-btn"
+                                                       href="@Url.Action("Edit", "Products", new { id = item.ProductId })">
+                                                        <i class="fas fa-edit"></i>
+                                                    </a>
+                                                </td>
+
+                                                <td>
+                                                    <a class="btn btn-sm small remove-btn"
+                                                       href="@Url.Action("Delete", "Products", new { id = item.ProductId })">
+                                                        <i class="fas fa-trash-alt"></i>
+                                                    </a>
+                                                </td>
+                                            </tr>
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <tr>
+                                            <td colspan="8" class="text-center p-4">
+                                                Không tìm thấy sản phẩm nào.
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+</section>
+

@@ -1,0 +1,17 @@
+﻿@model IEnumerable<DreamySweets.Models.CategoryGroup>
+
+<div class="filter-buttons">
+    <a href="@Url.Action("List", "Product")"
+       class="btn filter-btn @(Request.QueryString["catId"] == null ? "active" : "")">
+        Tất cả
+    </a>
+
+    @foreach (var item in Model)
+    {
+        <a href="@Url.Action("List", "Product", new { catId = item.CategoryId })"
+           class="btn filter-btn @(Request.QueryString["catId"] == item.CategoryId.ToString() ? "active" : "")">
+            @item.CatName
+        </a>
+    }
+</div>
+

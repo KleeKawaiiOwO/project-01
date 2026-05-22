@@ -1,0 +1,318 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\Workspace\\CSharp\\ASP.NET MVC\\Project\\DreamySweets\\DreamySweets\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{BCCF9813-8FCB-4089-982B-B174AD47161D}|DreamySweets\\DreamySweets.csproj|D:\\Workspace\\CSharp\\ASP.NET MVC\\Project\\DreamySweets\\DreamySweets\\dreamysweets\\controllers\\productscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BCCF9813-8FCB-4089-982B-B174AD47161D}|DreamySweets\\DreamySweets.csproj|solutionrelative:dreamysweets\\controllers\\productscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BCCF9813-8FCB-4089-982B-B174AD47161D}|DreamySweets\\DreamySweets.csproj|D:\\Workspace\\CSharp\\ASP.NET MVC\\Project\\DreamySweets\\DreamySweets\\dreamysweets\\views\\products\\list.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BCCF9813-8FCB-4089-982B-B174AD47161D}|DreamySweets\\DreamySweets.csproj|solutionrelative:dreamysweets\\views\\products\\list.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BCCF9813-8FCB-4089-982B-B174AD47161D}|DreamySweets\\DreamySweets.csproj|D:\\Workspace\\CSharp\\ASP.NET MVC\\Project\\DreamySweets\\DreamySweets\\dreamysweets\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BCCF9813-8FCB-4089-982B-B174AD47161D}|DreamySweets\\DreamySweets.csproj|solutionrelative:dreamysweets\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BCCF9813-8FCB-4089-982B-B174AD47161D}|DreamySweets\\DreamySweets.csproj|D:\\Workspace\\CSharp\\ASP.NET MVC\\Project\\DreamySweets\\DreamySweets\\dreamysweets\\views\\products\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BCCF9813-8FCB-4089-982B-B174AD47161D}|DreamySweets\\DreamySweets.csproj|solutionrelative:dreamysweets\\views\\products\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BCCF9813-8FCB-4089-982B-B174AD47161D}|DreamySweets\\DreamySweets.csproj|D:\\Workspace\\CSharp\\ASP.NET MVC\\Project\\DreamySweets\\DreamySweets\\dreamysweets\\views\\products\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BCCF9813-8FCB-4089-982B-B174AD47161D}|DreamySweets\\DreamySweets.csproj|solutionrelative:dreamysweets\\views\\products\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BCCF9813-8FCB-4089-982B-B174AD47161D}|DreamySweets\\DreamySweets.csproj|D:\\Workspace\\CSharp\\ASP.NET MVC\\Project\\DreamySweets\\DreamySweets\\dreamysweets\\controllers\\voucherscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BCCF9813-8FCB-4089-982B-B174AD47161D}|DreamySweets\\DreamySweets.csproj|solutionrelative:dreamysweets\\controllers\\voucherscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BCCF9813-8FCB-4089-982B-B174AD47161D}|DreamySweets\\DreamySweets.csproj|D:\\Workspace\\CSharp\\ASP.NET MVC\\Project\\DreamySweets\\DreamySweets\\dreamysweets\\views\\shared\\_relatedproducts.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BCCF9813-8FCB-4089-982B-B174AD47161D}|DreamySweets\\DreamySweets.csproj|solutionrelative:dreamysweets\\views\\shared\\_relatedproducts.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BCCF9813-8FCB-4089-982B-B174AD47161D}|DreamySweets\\DreamySweets.csproj|D:\\Workspace\\CSharp\\ASP.NET MVC\\Project\\DreamySweets\\DreamySweets\\dreamysweets\\content\\assets\\js\\slider.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{BCCF9813-8FCB-4089-982B-B174AD47161D}|DreamySweets\\DreamySweets.csproj|solutionrelative:dreamysweets\\content\\assets\\js\\slider.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BCCF9813-8FCB-4089-982B-B174AD47161D}|DreamySweets\\DreamySweets.csproj|D:\\Workspace\\CSharp\\ASP.NET MVC\\Project\\DreamySweets\\DreamySweets\\dreamysweets\\views\\admin\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BCCF9813-8FCB-4089-982B-B174AD47161D}|DreamySweets\\DreamySweets.csproj|solutionrelative:dreamysweets\\views\\admin\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BCCF9813-8FCB-4089-982B-B174AD47161D}|DreamySweets\\DreamySweets.csproj|D:\\Workspace\\CSharp\\ASP.NET MVC\\Project\\DreamySweets\\DreamySweets\\dreamysweets\\views\\products\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BCCF9813-8FCB-4089-982B-B174AD47161D}|DreamySweets\\DreamySweets.csproj|solutionrelative:dreamysweets\\views\\products\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BCCF9813-8FCB-4089-982B-B174AD47161D}|DreamySweets\\DreamySweets.csproj|D:\\Workspace\\CSharp\\ASP.NET MVC\\Project\\DreamySweets\\DreamySweets\\dreamysweets\\views\\products\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BCCF9813-8FCB-4089-982B-B174AD47161D}|DreamySweets\\DreamySweets.csproj|solutionrelative:dreamysweets\\views\\products\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BCCF9813-8FCB-4089-982B-B174AD47161D}|DreamySweets\\DreamySweets.csproj|D:\\Workspace\\CSharp\\ASP.NET MVC\\Project\\DreamySweets\\DreamySweets\\dreamysweets\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BCCF9813-8FCB-4089-982B-B174AD47161D}|DreamySweets\\DreamySweets.csproj|solutionrelative:dreamysweets\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BCCF9813-8FCB-4089-982B-B174AD47161D}|DreamySweets\\DreamySweets.csproj|D:\\Workspace\\CSharp\\ASP.NET MVC\\Project\\DreamySweets\\DreamySweets\\dreamysweets\\views\\shared\\_searchmodal.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BCCF9813-8FCB-4089-982B-B174AD47161D}|DreamySweets\\DreamySweets.csproj|solutionrelative:dreamysweets\\views\\shared\\_searchmodal.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BCCF9813-8FCB-4089-982B-B174AD47161D}|DreamySweets\\DreamySweets.csproj|D:\\Workspace\\CSharp\\ASP.NET MVC\\Project\\DreamySweets\\DreamySweets\\dreamysweets\\views\\shared\\_registermodal.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BCCF9813-8FCB-4089-982B-B174AD47161D}|DreamySweets\\DreamySweets.csproj|solutionrelative:dreamysweets\\views\\shared\\_registermodal.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BCCF9813-8FCB-4089-982B-B174AD47161D}|DreamySweets\\DreamySweets.csproj|D:\\Workspace\\CSharp\\ASP.NET MVC\\Project\\DreamySweets\\DreamySweets\\dreamysweets\\views\\shared\\_bestseller.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BCCF9813-8FCB-4089-982B-B174AD47161D}|DreamySweets\\DreamySweets.csproj|solutionrelative:dreamysweets\\views\\shared\\_bestseller.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BCCF9813-8FCB-4089-982B-B174AD47161D}|DreamySweets\\DreamySweets.csproj|D:\\Workspace\\CSharp\\ASP.NET MVC\\Project\\DreamySweets\\DreamySweets\\dreamysweets\\views\\appusers\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BCCF9813-8FCB-4089-982B-B174AD47161D}|DreamySweets\\DreamySweets.csproj|solutionrelative:dreamysweets\\views\\appusers\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 12,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{b1e99781-ab81-11d0-b683-00aa00a3ee26}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:129:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:130:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:130:0:{75188d03-9892-4ae2-abf1-207126247ce5}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:129:0:{75188d03-9892-4ae2-abf1-207126247ce5}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{eefa5220-e298-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "List.cshtml",
+              "DocumentMoniker": "D:\\Workspace\\CSharp\\ASP.NET MVC\\Project\\DreamySweets\\DreamySweets\\DreamySweets\\Views\\Products\\List.cshtml",
+              "RelativeDocumentMoniker": "DreamySweets\\Views\\Products\\List.cshtml",
+              "ToolTip": "D:\\Workspace\\CSharp\\ASP.NET MVC\\Project\\DreamySweets\\DreamySweets\\DreamySweets\\Views\\Products\\List.cshtml",
+              "RelativeToolTip": "DreamySweets\\Views\\Products\\List.cshtml",
+              "ViewState": "AgIAAFcAAAAAAAAAAAAuwG0AAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-01T11:56:29.464Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "AccountController.cs",
+              "DocumentMoniker": "D:\\Workspace\\CSharp\\ASP.NET MVC\\Project\\DreamySweets\\DreamySweets\\DreamySweets\\Controllers\\AccountController.cs",
+              "RelativeDocumentMoniker": "DreamySweets\\Controllers\\AccountController.cs",
+              "ToolTip": "D:\\Workspace\\CSharp\\ASP.NET MVC\\Project\\DreamySweets\\DreamySweets\\DreamySweets\\Controllers\\AccountController.cs",
+              "RelativeToolTip": "DreamySweets\\Controllers\\AccountController.cs",
+              "ViewState": "AgIAADgAAAAAAAAAAIAwwEUAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-27T16:20:13.701Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "ProductsController.cs",
+              "DocumentMoniker": "D:\\Workspace\\CSharp\\ASP.NET MVC\\Project\\DreamySweets\\DreamySweets\\DreamySweets\\Controllers\\ProductsController.cs",
+              "RelativeDocumentMoniker": "DreamySweets\\Controllers\\ProductsController.cs",
+              "ToolTip": "D:\\Workspace\\CSharp\\ASP.NET MVC\\Project\\DreamySweets\\DreamySweets\\DreamySweets\\Controllers\\ProductsController.cs",
+              "RelativeToolTip": "DreamySweets\\Controllers\\ProductsController.cs",
+              "ViewState": "AgIAAEAAAAAAAAAAAAAewEwAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-27T15:29:49.205Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "VouchersController.cs",
+              "DocumentMoniker": "D:\\Workspace\\CSharp\\ASP.NET MVC\\Project\\DreamySweets\\DreamySweets\\DreamySweets\\Controllers\\VouchersController.cs",
+              "RelativeDocumentMoniker": "DreamySweets\\Controllers\\VouchersController.cs",
+              "ToolTip": "D:\\Workspace\\CSharp\\ASP.NET MVC\\Project\\DreamySweets\\DreamySweets\\DreamySweets\\Controllers\\VouchersController.cs",
+              "RelativeToolTip": "DreamySweets\\Controllers\\VouchersController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAXAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-27T14:03:43.064Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\Workspace\\CSharp\\ASP.NET MVC\\Project\\DreamySweets\\DreamySweets\\DreamySweets\\Views\\Admin\\Index.cshtml",
+              "RelativeDocumentMoniker": "DreamySweets\\Views\\Admin\\Index.cshtml",
+              "ToolTip": "D:\\Workspace\\CSharp\\ASP.NET MVC\\Project\\DreamySweets\\DreamySweets\\DreamySweets\\Views\\Admin\\Index.cshtml",
+              "RelativeToolTip": "DreamySweets\\Views\\Admin\\Index.cshtml",
+              "ViewState": "AgIAAOEAAAAAAAAAAAAAAJ0AAAA5AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-27T13:47:49.299Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "D:\\Workspace\\CSharp\\ASP.NET MVC\\Project\\DreamySweets\\DreamySweets\\DreamySweets\\Views\\Products\\Details.cshtml",
+              "RelativeDocumentMoniker": "DreamySweets\\Views\\Products\\Details.cshtml",
+              "ToolTip": "D:\\Workspace\\CSharp\\ASP.NET MVC\\Project\\DreamySweets\\DreamySweets\\DreamySweets\\Views\\Products\\Details.cshtml",
+              "RelativeToolTip": "DreamySweets\\Views\\Products\\Details.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-27T11:57:44.77Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "slider.js",
+              "DocumentMoniker": "D:\\Workspace\\CSharp\\ASP.NET MVC\\Project\\DreamySweets\\DreamySweets\\DreamySweets\\Content\\assets\\js\\slider.js",
+              "RelativeDocumentMoniker": "DreamySweets\\Content\\assets\\js\\slider.js",
+              "ToolTip": "D:\\Workspace\\CSharp\\ASP.NET MVC\\Project\\DreamySweets\\DreamySweets\\DreamySweets\\Content\\assets\\js\\slider.js",
+              "RelativeToolTip": "DreamySweets\\Content\\assets\\js\\slider.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2025-12-27T12:44:25.066Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "D:\\Workspace\\CSharp\\ASP.NET MVC\\Project\\DreamySweets\\DreamySweets\\DreamySweets\\Views\\Products\\Create.cshtml",
+              "RelativeDocumentMoniker": "DreamySweets\\Views\\Products\\Create.cshtml",
+              "ToolTip": "D:\\Workspace\\CSharp\\ASP.NET MVC\\Project\\DreamySweets\\DreamySweets\\DreamySweets\\Views\\Products\\Create.cshtml",
+              "RelativeToolTip": "DreamySweets\\Views\\Products\\Create.cshtml",
+              "ViewState": "AgIAABgAAAAAAAAAAAAAAFEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-27T13:50:55.369Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "_RelatedProducts.cshtml",
+              "DocumentMoniker": "D:\\Workspace\\CSharp\\ASP.NET MVC\\Project\\DreamySweets\\DreamySweets\\DreamySweets\\Views\\Shared\\_RelatedProducts.cshtml",
+              "RelativeDocumentMoniker": "DreamySweets\\Views\\Shared\\_RelatedProducts.cshtml",
+              "ToolTip": "D:\\Workspace\\CSharp\\ASP.NET MVC\\Project\\DreamySweets\\DreamySweets\\DreamySweets\\Views\\Shared\\_RelatedProducts.cshtml",
+              "RelativeToolTip": "DreamySweets\\Views\\Shared\\_RelatedProducts.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-27T14:18:43.252Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Delete.cshtml",
+              "DocumentMoniker": "D:\\Workspace\\CSharp\\ASP.NET MVC\\Project\\DreamySweets\\DreamySweets\\DreamySweets\\Views\\Products\\Delete.cshtml",
+              "RelativeDocumentMoniker": "DreamySweets\\Views\\Products\\Delete.cshtml",
+              "ToolTip": "D:\\Workspace\\CSharp\\ASP.NET MVC\\Project\\DreamySweets\\DreamySweets\\DreamySweets\\Views\\Products\\Delete.cshtml",
+              "RelativeToolTip": "DreamySweets\\Views\\Products\\Delete.cshtml",
+              "ViewState": "AgIAADMAAAAAAAAAAAArwEkAAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-27T13:51:17.542Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "D:\\Workspace\\CSharp\\ASP.NET MVC\\Project\\DreamySweets\\DreamySweets\\DreamySweets\\Views\\Products\\Edit.cshtml",
+              "RelativeDocumentMoniker": "DreamySweets\\Views\\Products\\Edit.cshtml",
+              "ToolTip": "D:\\Workspace\\CSharp\\ASP.NET MVC\\Project\\DreamySweets\\DreamySweets\\DreamySweets\\Views\\Products\\Edit.cshtml",
+              "RelativeToolTip": "DreamySweets\\Views\\Products\\Edit.cshtml",
+              "ViewState": "AgIAAFgAAAAAAAAAAAArwHYAAABLAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-27T13:52:24.202Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "_SearchModal.cshtml",
+              "DocumentMoniker": "D:\\Workspace\\CSharp\\ASP.NET MVC\\Project\\DreamySweets\\DreamySweets\\DreamySweets\\Views\\Shared\\_SearchModal.cshtml",
+              "RelativeDocumentMoniker": "DreamySweets\\Views\\Shared\\_SearchModal.cshtml",
+              "ToolTip": "D:\\Workspace\\CSharp\\ASP.NET MVC\\Project\\DreamySweets\\DreamySweets\\DreamySweets\\Views\\Shared\\_SearchModal.cshtml",
+              "RelativeToolTip": "DreamySweets\\Views\\Shared\\_SearchModal.cshtml",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAAAwAAAAlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-27T06:43:28.863Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "D:\\Workspace\\CSharp\\ASP.NET MVC\\Project\\DreamySweets\\DreamySweets\\DreamySweets\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "DreamySweets\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "D:\\Workspace\\CSharp\\ASP.NET MVC\\Project\\DreamySweets\\DreamySweets\\DreamySweets\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "DreamySweets\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAC0BAAAAAAAAAAAtwEEBAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-27T12:10:09.478Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "_RegisterModal.cshtml",
+              "DocumentMoniker": "D:\\Workspace\\CSharp\\ASP.NET MVC\\Project\\DreamySweets\\DreamySweets\\DreamySweets\\Views\\Shared\\_RegisterModal.cshtml",
+              "RelativeDocumentMoniker": "DreamySweets\\Views\\Shared\\_RegisterModal.cshtml",
+              "ToolTip": "D:\\Workspace\\CSharp\\ASP.NET MVC\\Project\\DreamySweets\\DreamySweets\\DreamySweets\\Views\\Shared\\_RegisterModal.cshtml",
+              "RelativeToolTip": "DreamySweets\\Views\\Shared\\_RegisterModal.cshtml",
+              "ViewState": "AgIAAC8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-27T12:32:48.52Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "D:\\Workspace\\CSharp\\ASP.NET MVC\\Project\\DreamySweets\\DreamySweets\\DreamySweets\\Views\\AppUsers\\Details.cshtml",
+              "RelativeDocumentMoniker": "DreamySweets\\Views\\AppUsers\\Details.cshtml",
+              "ToolTip": "D:\\Workspace\\CSharp\\ASP.NET MVC\\Project\\DreamySweets\\DreamySweets\\DreamySweets\\Views\\AppUsers\\Details.cshtml",
+              "RelativeToolTip": "DreamySweets\\Views\\AppUsers\\Details.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-27T12:46:38.815Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "_BestSeller.cshtml",
+              "DocumentMoniker": "D:\\Workspace\\CSharp\\ASP.NET MVC\\Project\\DreamySweets\\DreamySweets\\DreamySweets\\Views\\Shared\\_BestSeller.cshtml",
+              "RelativeDocumentMoniker": "DreamySweets\\Views\\Shared\\_BestSeller.cshtml",
+              "ToolTip": "D:\\Workspace\\CSharp\\ASP.NET MVC\\Project\\DreamySweets\\DreamySweets\\DreamySweets\\Views\\Shared\\_BestSeller.cshtml",
+              "RelativeToolTip": "DreamySweets\\Views\\Shared\\_BestSeller.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADEAAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-27T05:42:22.62Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

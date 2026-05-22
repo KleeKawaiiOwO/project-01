@@ -1,0 +1,29 @@
+﻿<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <span class="close-button">&times;</span>
+        <div class="modal-background-image"></div>
+        <div class="form-container overflow-hidden">
+            <h2>Tìm kiếm 🔍</h2>
+
+            @using (Html.BeginForm("List", "Products", FormMethod.Get, new { id = "search-form" }))
+            {
+                <div class="input-group">
+                    @Html.Label("kw", "Bạn muốn tìm sản phẩm gì?", new { @for = "search-input" })
+
+                    @Html.TextBox("kw", null, new
+                    {
+                        id = "search-input",
+                        placeholder = "Nhập tên sản phẩm cần tìm...",
+                        required = "required",
+                        autocomplete = "off"
+                    })
+                </div>
+
+                <button type="submit" class="form-button">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    Tìm ngay
+                </button>
+            }
+        </div>
+    </div>
+</div>

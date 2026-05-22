@@ -1,0 +1,110 @@
+﻿@model IEnumerable<DreamySweets.Models.Product>
+
+@{
+    ViewBag.Title = "Danh sách sản phẩm";
+}
+
+<div class="main-content">
+    <div class="container">
+        <div class="row g-4">
+            @Html.Action("Sidebar", "Products")
+
+            <section class="col-12 col-lg-9">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div class="small">
+                        @if (!string.IsNullOrEmpty(ViewBag.Keyword))
+                        {
+                            <span>Kết quả cho: <strong>"@ViewBag.Keyword"</strong></span>
+                        }
+                        else
+                        {
+                            <span>Đang xem: <strong>Tất cả sản phẩm</strong></span>
+                        }
+                        <span class="ms-2 text-muted">(@Model.Count() sản phẩm)</span>
+                    </div>
+                    <div class="small">
+                        Sắp xếp: <strong>Mặc định</strong>
+                    </div>
+                </div>
+
+                <div id="menu">
+                    <h1 class="visually-hidden">Menu</h1>
+
+                    @if (Model.Any())
+                    {
+                        <div class="menu-grid">
+                            @foreach (var item in Model)
+                            {
+                                <article class="menu-item">
+                                    <a href="@Url.Action("Details", "Products", new { id = item.ProductId })" class="nav-link">
+                                        <div class="card-img">
+                                            <img class="card-image"
+                                                 src="@Url.Content("~/Content/assets/img/" + item.MainImage)"
+                                                 alt="@item.ProdName"
+                                                 loading="lazy" />
+                                        </div>
+
+                                        <div class="badge-row">
+                                            @if (item.Categories.Any(c => c.CatSlug == "new"))
+                                            {
+                                                <span class="badge-soft badge-new">New</span>
+                                            }
+                                            @if (item.Categories.Any(c => c.CatSlug == "hot"))
+                                            {
+                                                <span class="badge-soft badge-hot">Hot</span>
+                                            }
+
+                                            @{
+                                                var displayCat = item.Categories.FirstOrDefault(c => c.GroupId == 4);
+                                            }
+                                            <span class="badge-text category-bakery">
+                                                @(displayCat != null && displayCat.CatSlug == "beverages" ? "🍹" : "🍰")
+                                                @(displayCat != null ? displayCat.CatName : "Bánh ngọt")
+                                            </span>
+                                        </div>
+
+                                        <div class="card-content">
+                                            <h3 class="title line-clamp line-3">
+                                                @item.ProdName
+                                            </h3>
+                                            <div class="product-price-group">
+                                                @if (item.OriginalPrice >= item.Price)
+                                                {
+                                                    <span class="original-price price-old">@String.Format("{0:0,0}₫", item.OriginalPrice)</span>
+                                                }
+                                                <span class="sale-price">@String.Format("{0:0,0}₫", item.Price)</span>
+                                            </div>
+                                        </div>
+
+                                        <div class="anime-character">
+                                            <img src="@Url.Content("~/Content/assets/img/" + item.ReviewImage)"
+                                                 alt="Chibi"
+                                                 loading="lazy" />
+                                        </div>
+
+                                        <div class="speech-bubble line-clamp line-3">
+                                            @item.ReviewText
+                                        </div>
+                                    </a>
+                                </article>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="text-center py-5 my-5">
+                            <div class="mb-4">
+                                <i class="fa-solid fa-magnifying-glass-minus fa-4x text-muted"></i>
+                            </div>
+                            <h3>Không tìm thấy sản phẩm nào!</h3>
+                            <p class="text-muted">Vui lòng thử lại với từ khóa khác hoặc điều chỉnh bộ lọc.</p>
+                            <a href="@Url.Action("List", "Products")" class="btn btn-outline-primary btn-rounded mt-3">
+                                <i class="fa-solid fa-rotate-left"></i> Quay lại tất cả sản phẩm
+                            </a>
+                        </div>
+                    }
+                </div>
+            </section>
+        </div>
+    </div>
+</div>

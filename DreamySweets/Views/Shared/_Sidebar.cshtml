@@ -1,0 +1,73 @@
+﻿@model IEnumerable<DreamySweets.Models.CategoryGroup>
+
+<aside class="col-12 col-lg-3">
+    @using (Html.BeginForm("List", "Products", FormMethod.Post, new { id = "filterForm" }))
+    {
+        <div class="cat-tree">
+            @foreach (var group in Model.OrderBy(g => g.SortOrder))
+            {
+                <details open>
+                    <summary>Lọc theo @group.GroupName</summary>
+                    <div class="children filter-group">
+                        @foreach (var cat in group.Categories.Where(c => c.IsActive == true).OrderBy(c => c.SortOrder))
+                        {
+                            bool isChecked = false;
+                            if (ViewBag.SelectedCats != null)
+                            {
+                                string[] selected = (string[])ViewBag.SelectedCats;
+                                if (selected.Contains(cat.CatSlug))
+                                {
+                                    isChecked = true;
+                                }
+                            }
+
+                            <label class="filter-option @(isChecked ? "active" : "")">
+                                <input type="checkbox"
+                                       name="selectedCategories"
+                                       value="@cat.CatSlug"
+                                       @(isChecked ? "checked" : "") />
+                                @cat.CatName
+                            </label>
+                        }
+                    </div>
+                </details>
+            }
+        </div>
+
+        <div class="card shadow-sm mt-3">
+            <div class="card-body">
+                <h6 class="mb-3 text-brand">Bộ lọc chi tiết</h6>
+
+                <div class="mb-3">
+                    <label class="form-label small fw-bold">Khoảng giá</label>
+                    <select class="form-select" name="range">
+                        <option value="-" @(ViewBag.CurrentRange == "-" ? "selected" : "")>Tất cả</option>
+                        <option value="0-300000" @(ViewBag.CurrentRange == "0-300000" ? "selected" : "")>&lt; 300k</option>
+                        <option value="300000-600000" @(ViewBag.CurrentRange == "300000-600000" ? "selected" : "")>300k - 600k</option>
+                        <option value="600000-" @(ViewBag.CurrentRange == "600000-" ? "selected" : "")>&gt; 600k</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label small fw-bold">Tìm kiếm</label>
+                    <input class="form-control"
+                           placeholder="Tên sản phẩm..."
+                           name="kw"
+                           value="@ViewBag.Keyword" />
+                </div>
+
+                <hr />
+
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-brand btn-rounded">
+                        <i class="fas fa-filter me-1"></i> Áp dụng bộ lọc
+                    </button>
+
+                    <a href="@Url.Action("List", "Products")" class="btn btn-outline-secondary btn-sm btn-rounded">
+                        Xóa bộ lọc
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+</aside>

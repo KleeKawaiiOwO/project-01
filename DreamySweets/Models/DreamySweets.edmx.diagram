@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="5bb7a84773ea4b37bd180156f1871700" Name="Diagram1">
+        <EntityTypeShape EntityType="DreamySweetsDBModel.AppRole" Width="1.5" PointX="0.75" PointY="10.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="DreamySweetsDBModel.AppUser" Width="1.5" PointX="3" PointY="9.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="DreamySweetsDBModel.Cart" Width="1.5" PointX="5.25" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="DreamySweetsDBModel.CartItem" Width="1.5" PointX="7.5" PointY="5.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="DreamySweetsDBModel.Category" Width="1.5" PointX="3" PointY="5.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="DreamySweetsDBModel.CategoryGroup" Width="1.5" PointX="0.75" PointY="5.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="DreamySweetsDBModel.CustomerAddress" Width="1.5" PointX="5.25" PointY="10.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="DreamySweetsDBModel.OrderDetail" Width="1.5" PointX="10.5" PointY="5.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="DreamySweetsDBModel.Order" Width="1.5" PointX="8.25" PointY="15.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="DreamySweetsDBModel.Payment" Width="1.5" PointX="10.5" PointY="16.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="DreamySweetsDBModel.ProductImage" Width="1.5" PointX="7.5" PointY="12.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="DreamySweetsDBModel.Product" Width="1.5" PointX="5.25" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="DreamySweetsDBModel.Voucher" Width="1.5" PointX="6" PointY="16.375" IsExpanded="true" />
+        <AssociationConnector Association="DreamySweetsDBModel.FK_AppUser_AppRole" ManuallyRouted="false" />
+        <AssociationConnector Association="DreamySweetsDBModel.FK_Cart_AppUser" ManuallyRouted="false" />
+        <AssociationConnector Association="DreamySweetsDBModel.FK_CustomerAddress_AppUser" ManuallyRouted="false" />
+        <AssociationConnector Association="DreamySweetsDBModel.FK_Order_AppUser" ManuallyRouted="false" />
+        <AssociationConnector Association="DreamySweetsDBModel.FK_CartItem_Cart" ManuallyRouted="false" />
+        <AssociationConnector Association="DreamySweetsDBModel.FK_CartItem_Products" ManuallyRouted="false" />
+        <AssociationConnector Association="DreamySweetsDBModel.FK_Category_CategoryGroup" ManuallyRouted="false" />
+        <AssociationConnector Association="DreamySweetsDBModel.FK_OrderDetail_Orders" ManuallyRouted="false" />
+        <AssociationConnector Association="DreamySweetsDBModel.FK_OrderDetail_Products" ManuallyRouted="false" />
+        <AssociationConnector Association="DreamySweetsDBModel.FK_Order_Voucher" ManuallyRouted="false" />
+        <AssociationConnector Association="DreamySweetsDBModel.FK_Payment_Orders" ManuallyRouted="false" />
+        <AssociationConnector Association="DreamySweetsDBModel.FK_ProductImage_Product" ManuallyRouted="false" />
+        <AssociationConnector Association="DreamySweetsDBModel.Products_Category_Rel" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

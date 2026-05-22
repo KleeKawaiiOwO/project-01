@@ -1,0 +1,120 @@
+﻿@model DreamySweets.Models.Product
+
+@{
+    ViewBag.Title = Model.ProdName;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="main-content">
+    <div class="container">
+        <div class="row g-4">
+            @Html.Action("Sidebar", "Products")
+
+            <article class="col-12 col-lg-9">
+                <div class="row g-4">
+                    <div class="col-12 col-lg-7">
+                        <div class="card shadow-sm">
+                            <div class="card-body">
+                                <div class="ratio ratio-16x9 rounded-3 bg-light border overflow-hidden">
+                                    <img id="mainProductImage"
+                                         src="@Url.Content("~/Content/assets/img/" + Model.MainImage)"
+                                         alt="@Model.ProdName"
+                                         class="img-fluid object-fit-cover" />
+                                </div>
+
+                                <div class="row g-2 mt-2">
+                                    @foreach (var img in Model.ProductImages)
+                                    {
+                                        <div class="col">
+                                            <div class="ratio ratio-4x3 rounded-3 bg-light border p-0 overflow-hidden cursor-pointer">
+                                                <img class="img-fluid object-fit-cover product-thumbnail"
+                                                     data-src="@Url.Content("~/Content/assets/img/" + img.ImageUrl)"
+                                                     src="@Url.Content("~/Content/assets/img/" + img.ImageUrl)"
+                                                     alt="Thumbnail" />
+                                            </div>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card shadow-sm mt-3">
+                            <div class="card-body">
+                                <h5 class="mb-2">Mô tả</h5>
+                                <div class="product-description">
+                                    @Html.Raw(Model.Description.Replace("\n", "<br />"))
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-lg-5">
+                        <div class="card shadow-sm">
+                            <div class="card-body">
+                                <nav class="small mb-2 text-muted">
+                                    @{
+                                        var mainCat = Model.Categories.FirstOrDefault(c => c.GroupId == 1);
+                                        var flavorCat = Model.Categories.FirstOrDefault(c => c.GroupId == 3);
+                                    }
+                                    @(mainCat != null ? mainCat.CatName : "Sản phẩm") / <strong>@(flavorCat != null ? flavorCat.CatName : "Vị truyền thống")</strong>
+                                </nav>
+
+                                <h3 class="h5 mb-0">
+                                    @Model.ProdName • @Model.ReviewText
+                                </h3>
+
+                                <div class="mt-2 product-price-group product-sale">
+                                    @if (Model.OriginalPrice >= Model.Price)
+                                    {
+                                        <span class="original-price price-old">@String.Format("{0:0,0}₫", Model.OriginalPrice)</span>
+                                    }
+                                    <span class="sale-price">@String.Format("{0:0,0}₫", Model.Price)</span>
+                                </div>
+
+                                <hr />
+
+                                @using (Html.BeginForm("AddToCart", "Cart", FormMethod.Post))
+                                {
+                                    @Html.Hidden("productId", Model.ProductId)
+                                    <div class="mb-3">
+                                        <label class="form-label">Số lượng</label>
+                                        <input type="number" name="quantity" value="1" min="1" max="@Model.StockQuantity" class="form-control" />
+                                        <small class="text-muted">Còn lại: @Model.StockQuantity sản phẩm</small>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label">Lời chúc (Ghi chú)</label>
+                                        <textarea name="note" class="form-control" placeholder="Chúc mừng sinh nhật..." rows="2"></textarea>
+                                    </div>
+
+                                    <div class="d-grid gap-2">
+                                        <button type="submit" class="btn btn-brand btn-rounded">
+                                            <i class="fas fa-shopping-cart fa-lg me-3"></i>
+                                            Thêm vào giỏ
+                                        </button>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+            @if (ViewBag.RelatedProducts != null)
+            {
+                @Html.Partial("_RelatedProducts", (IEnumerable<DreamySweets.Models.Product>)ViewBag.RelatedProducts)
+            }
+        </div>
+    </div>
+</div>
+
+<script>
+    document.querySelectorAll('.product-thumbnail').forEach(item => {
+        item.addEventListener('click', function () {
+            const newSrc = this.getAttribute('data-src');
+            document.getElementById('mainProductImage').src = newSrc;
+
+            document.querySelectorAll('.product-thumbnail').forEach(thumb => thumb.classList.remove('active'));
+            this.classList.add('active');
+        });
+    });
+</script>

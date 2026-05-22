@@ -1,0 +1,74 @@
+﻿<div id="loginModal" class="modal">
+    <div class="modal-content">
+        <span class="close-button">&times;</span>
+        <div class="modal-background-image"></div>
+        <div class="form-container">
+            <h2>Đăng nhập 🍰</h2>
+
+            @using (Html.BeginForm("Login", "Account", FormMethod.Post, new { id = "login-form" }))
+            {
+                <div class="input-group">
+                    <label for="login-username">Tên đăng nhập:</label>
+                    <input type="text"
+                           id="login-username"
+                           name="username"
+                           autocomplete="username"
+                           placeholder="Nhập tên đăng nhập"
+                           required />
+                </div>
+                <div class="input-group">
+                    <label for="login-password">Mật khẩu:</label>
+                    <input type="password"
+                           id="login-password"
+                           name="password"
+                           autocomplete="current-password"
+                           placeholder="Nhập mật khẩu"
+                           required />
+                </div>
+                <div class="login-options d-flex justify-content-between align-items-center mb-3">
+                    <div class="form-check">
+                        <input class="form-check-input"
+                               type="checkbox"
+                               value=""
+                               id="rememberMe" />
+                        <label class="form-check-label"
+                               for="rememberMe">
+                            Remember Me
+                        </label>
+                    </div>
+
+                    <div>
+                        <a href="#" class="forgot-password-link">Quên mật khẩu?</a>
+                    </div>
+                </div>
+                <button type="submit" class="form-button">
+                    Đăng nhập
+                </button>
+                <p class="switch-link d-flex justify-content-center align-items-center flex-wrap">
+                    <span>Chưa có tài khoản?&nbsp;</span>
+                    <a id="showRegisterLink">Đăng ký ngay!</a>
+                </p>
+                <hr />
+                <div class="social-login-container">
+                    <p class="divider-text">Hoặc tiếp tục với</p>
+
+                    <div class="social-buttons">
+                        <button type="button"
+                                class="social-btn pink-outline-btn"
+                                onclick="showMaintenanceAlert()"
+                                title="Google">
+                            <i class="fab fa-google social-icon"></i>
+                        </button>
+
+                        <button type="button"
+                                class="social-btn pink-outline-btn"
+                                onclick="showMaintenanceAlert()"
+                                title="Facebook">
+                            <i class="fab fa-facebook-f social-icon"></i>
+                        </button>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>

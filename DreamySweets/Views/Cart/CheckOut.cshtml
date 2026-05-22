@@ -1,0 +1,337 @@
+﻿@model IEnumerable<DreamySweets.Models.CartItemViewModel>
+
+@{
+    ViewBag.Title = "Thanh toán";
+    decimal subtotal = Model.Sum(x => x.TotalPrice);
+
+    decimal discount = 0;
+    decimal shippingFee = 0;
+    decimal finalAmount = subtotal;
+
+    var currentVoucher = Session["CurrentVoucher"] as DreamySweets.Models.Voucher;
+
+    if (currentVoucher != null)
+    {
+        if (subtotal >= (currentVoucher.MinAmount ?? 0))
+        {
+            if (currentVoucher.IsPercent)
+            {
+                discount = subtotal * (currentVoucher.DiscountValue / 100);
+                if (currentVoucher.MaxDiscountAmount > 0 && discount > currentVoucher.MaxDiscountAmount)
+                {
+                    discount = (decimal)currentVoucher.MaxDiscountAmount;
+                }
+            }
+            else
+            {
+                discount = currentVoucher.DiscountValue;
+            }
+        }
+    }
+
+    finalAmount = (subtotal + shippingFee) - discount;
+    if (finalAmount < 0) { finalAmount = 0; }
+}
+
+@if (TempData["Error"] != null)
+{
+    <script>
+        alert("@TempData["Error"]");
+    </script>
+}
+
+@if (TempData["ErrorLogin"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        @TempData["ErrorLogin"]
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="alert"
+                aria-label="Close"></button>
+    </div>
+}
+
+<section class="main-content">
+    <div class="container">
+        <div class="row g-4">
+            <aside class="col-12 col-lg-3">
+                <div class="cat-tree">
+                    <details open>
+                        <summary>Lọc theo Danh mục</summary>
+                        <div class="children filter-group">
+                            <label class="filter-option">
+                                <input type="checkbox"
+                                       name="sweetbox"
+                                       value="sweetbox" />
+                                Sweetbox
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox"
+                                       name="banh-mousse"
+                                       value="banh-mousse" />
+                                Bánh Mousse
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox"
+                                       name="banh-donut"
+                                       value="banh-donut" />
+                                Bánh Donut
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox"
+                                       name="tiramisu"
+                                       value="tiramisu" />
+                                Tiramisu
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox"
+                                       name="cupcake"
+                                       value="cupcake" />
+                                Cupcake
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox"
+                                       name="banh-kem"
+                                       value="banh-kem" />
+                                Bánh kem
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox"
+                                       name="banh-flan-gato"
+                                       value="banh-flan-gato" />
+                                Bánh Flan Gato
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox"
+                                       name="banh-healthy"
+                                       value="banh-healthy" />
+                                Bánh Healthy
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox"
+                                       name="banh-nuong"
+                                       value="banh-nuong" />
+                                Bánh nướng/Bánh mì
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox"
+                                       name="do-uong"
+                                       value="do-uong" />
+                                Đồ uống
+                            </label>
+                        </div>
+                    </details>
+                    <details>
+                        <summary>Lọc theo Chủ đề</summary>
+                        <div class="children filter-group">
+                            <label class="filter-option">
+                                <input type="checkbox"
+                                       name="chu-de"
+                                       value="sinh-nhat" />
+                                Sinh nhật
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox"
+                                       name="chu-de"
+                                       value="le-hoi" />
+                                Lễ hội
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox"
+                                       name="chu-de"
+                                       value="tiec-tung" />
+                                Tiệc tùng
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox"
+                                       name="chu-de"
+                                       value="hang-ngay" />
+                                Thưởng thức hàng ngày
+                            </label>
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary>Lọc theo Hương vị</summary>
+                        <div class="children filter-group">
+                            <label class="filter-option">
+                                <input type="checkbox"
+                                       name="huong-vi"
+                                       value="socola" />
+                                Socola
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox"
+                                       name="huong-vi"
+                                       value="trai-cay" />
+                                Trái cây tươi
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox"
+                                       name="huong-vi"
+                                       value="matcha" />
+                                Trà xanh (Matcha)
+                            </label>
+                            <label class="filter-option">
+                                <input type="checkbox"
+                                       name="huong-vi"
+                                       value="vanilla" />
+                                Vanilla/Phô mai
+                            </label>
+                        </div>
+                    </details>
+
+                    <details>
+                        <summary>Lọc theo Loại sản phẩm</summary>
+                        <div class="children filter-group">
+                            <label class="filter-option">
+                                <input type="radio"
+                                       name="product-type"
+                                       value="tat-ca" />
+                                Tất cả loại
+                            </label>
+                            <label class="filter-option">
+                                <input type="radio"
+                                       name="product-type"
+                                       value="banh-ngot" />
+                                Bánh ngọt
+                            </label>
+                            <label class="filter-option">
+                                <input type="radio"
+                                       name="product-type"
+                                       value="banh-man" />
+                                Bánh mặn
+                            </label>
+                            <label class="filter-option">
+                                <input type="radio"
+                                       name="product-type"
+                                       value="banh-man" />
+                                Đồ uống
+                            </label>
+                        </div>
+                    </details>
+                </div>
+
+                <div class="card shadow-sm mt-3">
+                    <div class="card-body">
+                        <h6 class="mb-2">Bộ lọc</h6>
+                        <form>
+                            <div class="mb-2">
+                                <label class="form-label">Khoảng giá</label>
+                                <select class="form-select"
+                                        name="khoanggia">
+                                    <option value="-">Tất cả</option>
+                                    <option value="-300000">
+                                        &lt; 300k
+                                    </option>
+                                    <option value="300000-600000">
+                                        300-600k
+                                    </option>
+                                    <option value="600000-">
+                                        &gt; 600k
+                                    </option>
+                                </select>
+                            </div>
+                            <div class="mb-2">
+                                <label class="form-label">Tìm kiếm</label>
+                                <input class="form-control"
+                                       placeholder="Tên sản phẩm..."
+                                       name="kw" />
+                            </div>
+                            <hr />
+                            <div class="d-grid">
+                                <button type="submit"
+                                        class="btn btn-brand btn-rounded">
+                                    Tìm kiếm
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </aside>
+
+            <main class="col-12 col-lg-9">
+                @using (Html.BeginForm("ProcessCheckout", "Cart", FormMethod.Post))
+                {
+                    <div class="row g-4">
+                        <div class="col-12 col-lg-7">
+                            <div class="card shadow-sm">
+                                <div class="card-body">
+                                    <h5 class="mb-3">
+                                        Thông tin giao hàng
+                                    </h5>
+                                    <div class="row g-3">
+                                        <div class="col-12 col-md-6">
+                                            <label class="form-label">Họ tên</label>
+                                            <input class="form-control"
+                                                   placeholder="Nguyễn Văn A" name="CustomerName" required />
+                                        </div>
+                                        <div class="col-12 col-md-6">
+                                            <label class="form-label">Điện thoại</label>
+                                            <input class="form-control"
+                                                   placeholder="09xx xxx xxx" name="Phone" required />
+                                        </div>
+                                        <div class="col-12">
+                                            <label class="form-label">Địa chỉ</label>
+                                            <input class="form-control"
+                                                   placeholder="Số nhà, đường, quận/huyện" name="ShippingAddress" required />
+                                        </div>
+                                        <div class="col-12">
+                                            <label class="form-label">
+                                                Lời chúc in trên
+                                                thiệp
+                                            </label>
+                                            <textarea class="form-control"
+                                                      rows="3"
+                                                      placeholder="Chúc mừng sinh nhật..." name="MessageCard"></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-lg-5">
+                            <div class="card shadow-sm">
+                                <div class="card-body">
+                                    <h5 class="mb-3">Đơn tạm</h5>
+                                    @foreach (var item in Model)
+                                    {
+                                        <div class="d-flex justify-content-between">
+                                            <span>@item.ProductName × @item.Quantity</span>
+                                            <strong id="product-base-price">@item.TotalPrice.ToString("N0")₫</strong>
+                                        </div>
+                                    }
+
+                                    <hr />
+
+                                    <div class="d-flex justify-content-between">
+                                        <span>Tạm tính</span>
+                                        <strong id="current-cart-total-display">@subtotal.ToString("N0")₫</strong>
+                                    </div>
+                                    <div class="d-flex justify-content-between">
+                                        <span>Phí ship</span>
+                                        <strong id="shipping-fee">0₫</strong>
+                                    </div>
+                                    <div class="d-flex justify-content-between text-accent">
+                                        <span>Voucher</span>
+                                        <strong id="discount-display">-@discount.ToString("N0")₫</strong>
+                                    </div>
+                                    <div class="d-flex justify-content-between">
+                                        <span>Tổng</span>
+                                        <strong id="final-total"
+                                                class="fs-5">@finalAmount.ToString("N0")₫</strong>
+                                            </div>
+
+                                            <hr />
+                                            <button type="submit"
+                                                    class="btn btn-brand w-100 btn-rounded">
+                                                Xác nhận
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+            </main>
+        </div>
+    </div>
+</section>

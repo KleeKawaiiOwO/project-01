@@ -1,0 +1,13 @@
+﻿@model IEnumerable<DreamySweets.Models.Category>
+
+@Html.ActionLink("Menu", "List", "Products", new {@class = "nav-link dropdown-toggle" })
+<ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+    @foreach (var item in Model)
+    {
+        <li>
+            <a class="dropdown-item" href="@Url.Action("Index", "Products", new { id = item.CategoryId })">
+                @item.CatName
+            </a>
+        </li>
+    }
+</ul>

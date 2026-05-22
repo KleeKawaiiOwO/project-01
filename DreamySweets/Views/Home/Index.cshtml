@@ -1,0 +1,22 @@
+﻿<div class="main-content home">
+    <section class="hero-section">
+        <div class="container-fluid p-0">
+            <a href="@Url.Action("List", "Products")">
+                <img src="@Url.Content("~/Content/assets/img/banner.jpg")"
+                     alt="Banner giới thiệu Dreamy Sweets - Ngọt ngất ngây, vui cả ngày"
+                     class="img-fluid hero-banner-img"
+                     loading="eager" />
+            </a>
+        </div>
+        <h1 class="visually-hidden">
+            Dreamy Sweets - Bánh Ngọt Ngọt Ngào
+        </h1>
+    </section>
+
+    @Html.Action("_FastSale", "Home")
+    @Html.Action("_NewProducts", "Home")
+    @Html.Action("_BestSeller", "Home")
+    <section class="cta-buttons">
+        <a href="@Url.Action("List", "Products")" class="btn cta-btn">Xem Tất Cả Sản Phẩm</a>
+    </section>
+</div>

@@ -1,0 +1,143 @@
+﻿@model DreamySweets.Models.Product
+
+@{
+    ViewBag.Title = "Chỉnh sửa sản phẩm";
+    Layout = "~/Views/Shared/_Layout.cshtml"; // Đảm bảo bạn có Layout này
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-12 col-lg-10">
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="h3 mb-0 text-gray-800">Chỉnh sửa sản phẩm</h2>
+                <a href="@Url.Action("Index")" class="btn btn-outline-secondary btn-sm">
+                    <i class="fas fa-arrow-left me-2"></i>Quay lại danh sách
+                </a>
+            </div>
+
+            @using (Html.BeginForm())
+            {
+                @Html.AntiForgeryToken()
+                @Html.HiddenFor(model => model.ProductId)
+                @Html.HiddenFor(model => model.CreatedAt) <div class="card shadow-sm border-0">
+                    <div class="card-header bg-white py-3">
+                        <h6 class="m-0 font-weight-bold text-primary">Thông tin sản phẩm: #@Model.SKU</h6>
+                    </div>
+
+                    <div class="card-body">
+                        @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+
+                        <div class="row g-4">
+                            <div class="col-12 col-md-6">
+                                <h6 class="text-muted mb-3">Thông tin chung</h6>
+
+                                <div class="mb-3">
+                                    @Html.LabelFor(model => model.ProdName, "Tên sản phẩm", new { @class = "form-label fw-bold" })
+                                    @Html.EditorFor(model => model.ProdName, new { htmlAttributes = new { @class = "form-control", placeholder = "Nhập tên bánh..." } })
+                                    @Html.ValidationMessageFor(model => model.ProdName, "", new { @class = "text-danger small" })
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        @Html.LabelFor(model => model.SKU, "Mã SKU", new { @class = "form-label fw-bold" })
+                                        @Html.EditorFor(model => model.SKU, new { htmlAttributes = new { @class = "form-control" } })
+                                        @Html.ValidationMessageFor(model => model.SKU, "", new { @class = "text-danger small" })
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        @Html.LabelFor(model => model.ProdSlug, "Slug (URL)", new { @class = "form-label fw-bold" })
+                                        @Html.EditorFor(model => model.ProdSlug, new { htmlAttributes = new { @class = "form-control" } })
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        @Html.LabelFor(model => model.Price, "Giá bán", new { @class = "form-label fw-bold" })
+                                        <div class="input-group">
+                                            @Html.EditorFor(model => model.Price, new { htmlAttributes = new { @class = "form-control" } })
+                                            <span class="input-group-text">₫</span>
+                                        </div>
+                                        @Html.ValidationMessageFor(model => model.Price, "", new { @class = "text-danger small" })
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        @Html.LabelFor(model => model.OriginalPrice, "Giá gốc", new { @class = "form-label fw-bold" })
+                                        <div class="input-group">
+                                            @Html.EditorFor(model => model.OriginalPrice, new { htmlAttributes = new { @class = "form-control" } })
+                                            <span class="input-group-text">₫</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    @Html.LabelFor(model => model.StockQuantity, "Số lượng tồn kho", new { @class = "form-label fw-bold" })
+                                    @Html.EditorFor(model => model.StockQuantity, new { htmlAttributes = new { @class = "form-control", type = "number" } })
+                                </div>
+
+                                <div class="mb-3">
+                                    <div class="form-check form-switch">
+                                        @Html.CheckBoxFor(model => model.IsActive, new { @class = "form-check-input" })
+                                        @Html.LabelFor(model => model.IsActive, "Đang kinh doanh (Active)", new { @class = "form-check-label" })
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-12 col-md-6">
+                                <h6 class="text-muted mb-3">Hình ảnh & Mô tả</h6>
+
+                                <div class="mb-3">
+                                    @Html.LabelFor(model => model.MainImage, "Link ảnh chính", new { @class = "form-label fw-bold" })
+                                    @Html.EditorFor(model => model.MainImage, new { htmlAttributes = new { @class = "form-control mb-2", id = "MainImageInput", onchange = "previewImage(this, 'mainPreview')" } })
+                                    <div class="ratio ratio-16x9 bg-light border rounded overflow-hidden">
+                                        <img id="mainPreview" src="~/Content/assets/img/@Model.MainImage" class="img-fluid object-fit-contain" alt="Preview" />
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    @Html.LabelFor(model => model.ReviewImage, "Link ảnh Review (Phụ)", new { @class = "form-label fw-bold" })
+                                    @Html.EditorFor(model => model.ReviewImage, new { htmlAttributes = new { @class = "form-control" } })
+                                </div>
+
+                                <div class="mb-3">
+                                    @Html.LabelFor(model => model.ReviewText, "Lời đánh giá nhanh", new { @class = "form-label fw-bold" })
+                                    @Html.TextAreaFor(model => model.ReviewText, new { @class = "form-control", rows = 2 })
+                                </div>
+                            </div>
+
+                            <div class="col-12">
+                                <hr />
+                                <div class="mb-3">
+                                    @Html.LabelFor(model => model.Description, "Mô tả chi tiết sản phẩm", new { @class = "form-label fw-bold" })
+                                    @Html.TextAreaFor(model => model.Description, new { @class = "form-control", rows = 5 })
+                                    @Html.ValidationMessageFor(model => model.Description, "", new { @class = "text-danger small" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-footer bg-light py-3 text-end">
+                        <a href="@Url.Action("Index", "Admin")" class="btn btn-light me-2">Hủy bỏ</a>
+                        <button type="submit" class="btn btn-primary px-4">
+                            <i class="fas fa-save me-2"></i>Lưu thay đổi
+                        </button>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+
+    <script>
+        // Script đơn giản để xem trước ảnh khi paste link
+        function previewImage(input, previewId) {
+            var preview = document.getElementById(previewId);
+            if (input.value) {
+                preview.src = input.value;
+            } else {
+                preview.src = "https://via.placeholder.com/300?text=No+Image";
+            }
+        }
+    </script>
+}

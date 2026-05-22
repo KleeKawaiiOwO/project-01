@@ -1,0 +1,246 @@
+﻿
+@{
+    ViewBag.Title = "Voucher";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<div class="main-container m-5" style="min-height: 600px">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Quản Lý Mã Giảm Giá 🍰</h2>
+        <button class="btn" onclick="ShowModalForAdd()"><i class="fa-solid fa-tag"></i> Thêm Voucher Mới</button>
+    </div>
+
+    <div id="divDS" class="row g-3">
+    </div>
+</div>
+
+
+<div id="voucherModal" class="modal" style="display: none;">
+    <div class="modal-content">
+        <span class="close-button" onclick="CloseMyModal()">&times;</span>
+        <div class="modal-background-image"></div>
+
+        <div class="form-container">
+            <h2 id="title">Tạo Voucher 🎁</h2>
+            <form id="voucherForm">
+                <div class="input-group">
+                    <label for="VoucherCode">Mã Voucher:</label>
+                    <input type="text" id="VoucherCode" placeholder="Ví dụ: SWEET2025" required />
+                </div>
+
+                <div class="row">
+                    <div class="col-6">
+                        <div class="input-group">
+                            <label for="MinAmount">Đơn tối thiểu:</label>
+                            <input type="number" id="MinAmount" placeholder="0" />
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="input-group">
+                            <label for="MaxDiscountAmount">Giảm tối đa:</label>
+                            <input type="number" id="MaxDiscountAmount" placeholder="Không giới hạn" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-6">
+                        <div class="input-group">
+                            <label for="DiscountValue">Giá trị giảm:</label>
+                            <input type="number" id="DiscountValue" min="0" placeholder="Nhập số" required />
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="input-group">
+                            <label for="IsPercent">Loại giảm:</label>
+                            <select id="IsPercent" class="form-select">
+                                <option value="true">Phần trăm (%)</option>
+                                <option value="false">Số tiền (đ)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="ExpiryDate">Ngày hết hạn:</label>
+                    <input type="datetime-local" id="ExpiryDate" required />
+                </div>
+
+                <div class="input-group">
+                    <label for="IsActive">Trạng thái mã:</label>
+                    <select id="IsActive" class="form-select">
+                        <option value="true">Đang hoạt động</option>
+                        <option value="false">Tạm khóa</option>
+                    </select>
+                </div>
+
+                <button type="button" id="btnAdd" class="form-button" onclick="AddNew()">Xác nhận ngay</button>
+                <p class="switch-link"><a href="#" onclick="CloseMyModal()">Quay lại danh sách</a></p>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    // Khai báo biến toàn cục (không gán giá trị ngay để tránh null)
+    var vModal;
+    var currentVoucherId = null;
+
+    // Các phần tử DOM đầu vào
+    const divDS = document.getElementById('divDS');
+    const txtCode = document.getElementById('VoucherCode');
+    const txtValue = document.getElementById('DiscountValue');
+    const txtIsPercent = document.getElementById('IsPercent');
+    const txtMaxDiscount = document.getElementById('MaxDiscountAmount');
+    const txtMinOrder = document.getElementById('MinAmount');
+    const txtExpiry = document.getElementById('ExpiryDate');
+    const txtIsActive = document.getElementById('IsActive');
+    const btnAdd = document.getElementById('btnAdd');
+    const modalTitle = document.getElementById('title');
+
+    document.addEventListener("DOMContentLoaded", function () {
+        // GÁN GIÁ TRỊ TẠI ĐÂY - Sau khi HTML đã sẵn sàng
+        vModal = document.getElementById("voucherModal");
+        GetAll();
+    });
+
+    function GetAll() {
+        fetch('/api/Vouchers')
+            .then(res => res.json())
+            .then(data => {
+                divDS.innerHTML = '';
+                data.forEach(v => {
+                    let col = document.createElement('div');
+                    col.className = "col-md-6";
+                    col.innerHTML = `
+                        <div class="card shadow-sm border-0 border-start border-4 ${v.IsActive ? 'border-success' : 'border-danger'} mb-3">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <h5 class="card-title">${v.VoucherCode}</h5>
+                                    <span class="badge ${v.IsActive ? 'bg-success' : 'bg-secondary'}">${v.IsActive ? 'Hoạt động' : 'Hết hạn'}</span>
+                                </div>
+                                <p class="mb-1">Giảm: <strong>${v.DiscountValue}${v.IsPercent ? '%' : 'đ'}</strong></p>
+                                <small class="text-muted d-block">Đơn tối thiểu: ${v.MinAmount ? v.MinAmount.toLocaleString() : 0}đ</small>
+                                <small class="text-muted d-block">HSD: ${formatDate(v.ExpiryDate)}</small>
+                                <div class="mt-3 text-end">
+                                    <button class="btn btn-sm btn-outline-primary" onclick='fillData(${JSON.stringify(v)})'>Sửa</button>
+                                    <button class="btn btn-sm btn-outline-danger" onclick="DeleteVoucher(${v.VoucherId})">Xóa</button>
+                                </div>
+                            </div>
+                        </div>`;
+                    divDS.appendChild(col);
+                });
+            });
+    }
+
+    function ShowModalForAdd() {
+        currentVoucherId = null;
+        document.getElementById('voucherForm').reset();
+        modalTitle.innerText = "Tạo Voucher 🎁";
+        btnAdd.innerText = "Xác nhận ngay";
+        btnAdd.onclick = AddNew;
+
+        if (vModal) {
+            vModal.style.display = "flex";
+            document.body.classList.add("modal-active");
+        }
+    }
+
+    // Hàm đóng Modal chuẩn
+    function CloseMyModal() {
+        if (!vModal) vModal = document.getElementById("voucherModal"); // Tìm lại nếu rỗng
+        if (vModal) {
+            vModal.style.display = "none";
+            document.body.classList.remove("modal-active");
+        }
+    }
+
+    function fillData(v) {
+        currentVoucherId = v.VoucherId;
+        txtCode.value = v.VoucherCode;
+        txtValue.value = v.DiscountValue;
+        txtIsPercent.value = v.IsPercent.toString();
+        txtMaxDiscount.value = v.MaxDiscountAmount || "";
+        txtMinOrder.value = v.MinAmount || "";
+        txtIsActive.value = v.IsActive.toString();
+
+        if (v.ExpiryDate) {
+            txtExpiry.value = v.ExpiryDate.substring(0, 16);
+        }
+
+        modalTitle.innerText = "Chỉnh sửa Voucher 📝";
+        btnAdd.innerText = "Lưu thay đổi";
+        btnAdd.onclick = UpdateVoucher;
+
+        if (vModal) {
+            vModal.style.display = "flex";
+            document.body.classList.add("modal-active");
+        }
+    }
+
+    async function AddNew() {
+        let data = getFormData();
+        let res = await fetch('/api/Vouchers', {
+            method: 'POST',
+            headers: { 'Content-type': 'application/json' },
+            body: JSON.stringify(data)
+        });
+        if (res.ok) {
+            Swal.fire('Thành công!', 'Đã thêm mã giảm giá mới.', 'success');
+            CloseMyModal();
+            GetAll();
+        }
+    }
+
+    async function UpdateVoucher() {
+        let data = getFormData();
+        data.VoucherId = currentVoucherId;
+        let res = await fetch('/api/Vouchers/' + currentVoucherId, {
+            method: 'PUT',
+            headers: { 'Content-type': 'application/json' },
+            body: JSON.stringify(data)
+        });
+        if (res.ok) {
+            Swal.fire('Đã cập nhật!', 'Thông tin voucher đã được thay đổi.', 'success');
+            CloseMyModal();
+            GetAll();
+        }
+    }
+
+    async function DeleteVoucher(id) {
+        const result = await Swal.fire({
+            title: 'Bạn có chắc chắn?',
+            text: "Hành động này không thể hoàn tác!",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#F48FB1',
+            confirmButtonText: 'Đúng, xóa nó!'
+        });
+
+        if (result.isConfirmed) {
+            await fetch('/api/Vouchers/' + id, { method: 'DELETE' });
+            GetAll();
+            Swal.fire('Đã xóa!', 'Voucher đã được gỡ khỏi hệ thống.', 'success');
+        }
+    }
+
+    function getFormData() {
+        return {
+            VoucherCode: txtCode.value,
+            DiscountValue: parseFloat(txtValue.value),
+            IsPercent: txtIsPercent.value === "true",
+            MaxDiscountAmount: txtMaxDiscount.value ? parseFloat(txtMaxDiscount.value) : null,
+            MinAmount: txtMinOrder.value ? parseFloat(txtMinOrder.value) : null,
+            ExpiryDate: txtExpiry.value,
+            IsActive: txtIsActive.value === "true"
+        };
+    }
+
+    function formatDate(dateString) {
+        if (!dateString) return "Không thời hạn";
+        let d = new Date(dateString);
+        return d.toLocaleDateString('vi-VN') + " " + d.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+    }
+</script>

@@ -1,0 +1,324 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dreamy Sweets</title>
+
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+    <link rel="preconnect" href="https://unpkg.com" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://unpkg.com/sakura-js@1.1.1/dist/sakura.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Pacifico&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <link rel="apple-touch-icon" sizes="57x57" href="@Url.Content("~/Content/assets/favicon/apple-icon-57x57.png")" />
+    <link rel="apple-touch-icon" sizes="60x60" href="@Url.Content("~/Content/assets/favicon/apple-icon-60x60.png")" />
+    <link rel="apple-touch-icon" sizes="72x72" href="@Url.Content("~/Content/assets/favicon/apple-icon-72x72.png")" />
+    <link rel="apple-touch-icon" sizes="76x76" href="@Url.Content("~/Content/assets/favicon/apple-icon-76x76.png")" />
+    <link rel="apple-touch-icon" sizes="114x114" href="@Url.Content("~/Content/assets/favicon/apple-icon-114x114.png")" />
+    <link rel="apple-touch-icon" sizes="120x120" href="@Url.Content("~/Content/assets/favicon/apple-icon-120x120.png")" />
+    <link rel="apple-touch-icon" sizes="144x144" href="@Url.Content("~/Content/assets/favicon/apple-icon-144x144.png")" />
+    <link rel="apple-touch-icon" sizes="152x152" href="@Url.Content("~/Content/assets/favicon/apple-icon-152x152.png")" />
+    <link rel="apple-touch-icon" sizes="180x180" href="@Url.Content("~/Content/assets/favicon/apple-icon-180x180.png")" />
+
+    <link rel="icon" type="image/png" sizes="192x192" href="@Url.Content("~/Content/assets/favicon/android-icon-192x192.png")" />
+    <link rel="icon" type="image/png" sizes="32x32" href="@Url.Content("~/Content/assets/favicon/favicon-32x32.png")" />
+    <link rel="icon" type="image/png" sizes="96x96" href="@Url.Content("~/Content/assets/favicon/favicon-96x96.png")" />
+    <link rel="icon" type="image/png" sizes="16x16" href="@Url.Content("~/Content/assets/favicon/favicon-16x16.png")" />
+
+    <link rel="manifest" href="@Url.Content("~/Content/assets/favicon/manifest.json")" />
+
+    <meta name="msapplication-TileColor" content="#ffffff" />
+    <meta name="msapplication-TileImage" content="@Url.Content("~/Content/assets/favicon/ms-icon-144x144.png")" />
+    <meta name="theme-color" content="#FFF8E1" />
+
+    <link rel="stylesheet" href="@Url.Content("~/Content/assets/css/style.css")" />
+</head>
+
+<body>
+    <header>
+        <nav id="mainNavbar"
+             class="navbar navbar-expand-lg navbar-dark fixed-top d-flex align-items-center m-0 p-0">
+            <div class="container-fluid mx-4 p-2">
+                <a class="navbar-brand d-flex align-items-center ps-5"
+                   href="@Url.Action("Index", "Home")">
+                    <img src="@Url.Content("~/Content/assets/favicon/favicon-32x32.png")"
+                         alt="Logo"
+                         width="30"
+                         height="30"
+                         class="d-inline-block align-text-top" />
+                    <span class="fs-4 ps-3 nav-brand">DreamySweets</span>
+                </a>
+                <button class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#navbarNavDropdown"
+                        aria-controls="navbarNavDropdown"
+                        aria-expanded="false"
+                        aria-label="Toggle navigation">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div class="collapse navbar-collapse"
+                     id="navbarNavDropdown">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            @Html.ActionLink("Trang Chủ", "Index", "Home", null, new { @class = "nav-link" })
+                        </li>
+                        <li class="nav-item dropdown">
+                            @Html.Action("CategoryList", "Products")
+                        </li>
+                        <li class="nav-item">
+                            @Html.ActionLink("Liên Hệ", "Contact", "Home", null, new { @class = "nav-link" })
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="blogDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Tin Tức
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="blogDropdown">
+                                <li>
+                                    @Html.ActionLink("Blog", "Blog", "Home", null, new { @class = "dropdown-item" })
+                                </li>
+                                <li>
+                                    @Html.ActionLink("Ưu Đãi", "Promotions", "Home", null, new { @class = "dropdown-item" })
+                                </li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item">
+                            <div class="d-flex align-items-center justify-content-center mb-3"
+                                 style="transform: translate(0, 25%)">
+
+                                <a href="#" id="searchButton" class="nav-link cart-icon me-2">
+                                    <i class="fa-solid fa-magnifying-glass"></i>
+                                </a>
+
+                                <a href="@Url.Action("Index", "Cart")" id="cartButton" class="nav-link cart-icon me-2">
+                                    <i class="fas fa-shopping-cart fa-lg"></i>
+                                    <i class="badge bg-danger rounded-pill cart-count cart">0</i>
+                                </a>
+
+                                <a href="#" id="notifyButton" class="nav-link cart-icon me-2">
+                                    <i class="fa-solid fa-bell"></i>
+                                    <i class="badge bg-danger rounded-pill cart-count">0</i>
+                                </a>
+
+                            </div>
+                        </li>
+
+                        @if (Session["FullName"] == null)
+                        {
+                            <li class="nav-item" id="guest-controls">
+                                <div class="d-flex ms-lg-2 align-items-center justify-content-center">
+                                    <button id="openLoginButton" class="btn btn-sm">
+                                        Đăng Nhập
+                                    </button>
+                                    <button id="openRegisterButton" class="btn btn-sm ms-2">
+                                        Đăng Ký
+                                    </button>
+                                </div>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item dropdown m-0 p-0" id="user-controls" style="transform: translate(0, -10%)">
+                                <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <span>Hi, @Session["FullName"]!</span>
+                                    <span class="avatar-frame">
+                                        <img src="@Url.Content("~/Content/assets/img/avatar.jpg")" alt="Avatar" class="avatar" />
+                                    </span>
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li>
+                                        <a class="dropdown-item" href="@Url.Action("Profile", "User")">
+                                            <span class="thumbnail-frame">
+                                                <i class="fa-solid fa-user"></i>
+                                            </span>
+                                            <span>User profile</span>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" href="@Url.Action("Orders", "Cart")">
+                                            <span class="thumbnail-frame">
+                                                <i class="fa-solid fa-box-archive"></i>
+                                            </span>
+                                            <span>Đơn mua</span>
+                                        </a>
+                                    </li>
+                                    @if (Session["RoleID"] != null && (int)Session["RoleID"] == 1)
+                                    {
+                                        <li>
+                                            <a class="dropdown-item" href="/Admin/Index">
+                                                <span class="thumbnail-frame">
+                                                    <i class="fa-solid fa-user-shield"></i>
+                                                </span>
+                                                <span>Admin profile</span>
+                                            </a>
+                                        </li>
+                                    }
+                                    <li><hr class="dropdown-divider" /></li>
+                                    <li>
+                                        <a class="dropdown-item" id="logout-btn" href="@Url.Action("Logout", "Account")">
+                                            <span class="thumbnail-frame">
+                                                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                                            </span>
+                                            <span>Đăng xuất</span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </li>
+                        }
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="body-content">
+        @RenderBody()
+    </main>
+
+
+    @{
+        var shopPhone = "0909.123.456";
+        var shopPhoneRaw = "+84909123456";
+        var shopEmail = "sale@dreamysweets.com";
+        var shopAddress = "140 Lê Trọng Tấn, P.Tây Thạnh";
+        var facebookUrl = "http://m.me/cailonuong";
+        var instagramUrl = "https://www.instagram.com/cailonuong/";
+        var tiktokUrl = "https://www.tiktok.com/@cailonuong";
+    }
+
+    <footer class="footer mt-auto text-center pt-5 pb-0">
+        <div class="container footer-content">
+            <div class="row">
+                <div class="col-12 col-md-3">
+                    <a class="footer-logo mb-2" href="@Url.Action("Index", "Home")">
+                        <img src="@Url.Content("~/Content/assets/favicon/favicon-32x32.png")"
+                             alt="Logo"
+                             width="40"
+                             height="40"
+                             class="me-2" />
+                        <span class="fs-4 fw-bold brand-name">DreamySweets</span>
+                    </a>
+                    <p class="slogan">Ngọt ngất ngây, vui cả ngày! 💖</p>
+                    <div class="contact-info">
+                        <div class="contact-info-content w-100">
+                            <p class="contact-info-item mb-1">
+                                <i class="fas fa-map-marker-alt"></i> @shopAddress
+                            </p>
+                            <p class="contact-info-item mb-1">
+                                <a href="mailto:@shopEmail">
+                                    <i class="fas fa-envelope"></i>
+                                    @shopEmail
+                                </a>
+                            </p>
+                            <p class="contact-info-item mb-1">
+                                <a href="tel:@shopPhoneRaw">
+                                    <i class="fas fa-phone"></i>
+                                    @shopPhone
+                                </a>
+                            </p>
+                            <div class="social-icons w-100 mt-3">
+                                <a href="@facebookUrl" target="_blank" rel="noopener noreferrer">
+                                    <i class="fab fa-facebook-f"></i>
+                                </a>
+
+                                <a href="@instagramUrl" target="_blank" rel="noopener noreferrer">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+
+                                <a href="@tiktokUrl" target="_blank" rel="noopener noreferrer">
+                                    <i class="fa-brands fa-tiktok"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-3 mt-3">
+                    <h5 class="fs-2 fw-bold">Hỗ Trợ</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#!">Chính Sách Giao Hàng</a></li>
+                        <li><a href="#!">Chính Sách Đổi trả - Hoàn tiền</a></li>
+                        <li><a href="#!">Phương thức thanh toán</a></li>
+                        <li><a href="#!">Điều khoản và chính sách thanh toán</a></li>
+                        <li><a href="#!">Chính sách bảo mật</a></li>
+                        <li><a href="#!">FAQs</a></li>
+                        <li>@Html.ActionLink("Liên Hệ", "Contact", "Home")</li>
+                    </ul>
+                </div>
+
+                <div class="col-12 col-md-6 mt-2">
+                    <h5 class="fs-2 fw-bold mb-3 text-uppercase">
+                        Ghé Tiệm Nha!
+                    </h5>
+                    <div class="map-container">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d15676.313244455225!2d106.63868653295151!3d10.80531413082859!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31752be27d8b4f4d%3A0x92dcba2950430867!2zVHLGsOG7nW5nIMSQ4bqhaSBo4buNYyBDw7RuZyBUaMawxqFuZyBUUC4gSOG7kyBDaMOtIE1pbmggKEhVSVQp!5e0!3m2!1svi!2sus!4v1764786382586!5m2!1svi!2sus"
+                                allowfullscreen=""
+                                loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-copyright text-center w-100 py-3 mt-4">
+            <p class="copyright-text m-0">© @DateTime.Now.Year DreamySweets.</p>
+        </div>
+    </footer>
+
+    <div id="fixed-social" class="fixed-social">
+        <ul class="fixed-social-container">
+            <li class="social-item">
+                <a href="tel:+84909123456" class="social-link"></a>
+                <div class="icon">
+                    <i class="fa-solid fa-phone"></i>
+                </div>
+            </li>
+            <li class="social-item">
+                <a href="https://zalo.me/779722109068135389"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="social-link"></a>
+                <div class="icon">Zalo</div>
+            </li>
+            <li class="social-item">
+                <a href="http://m.me/cailonuong"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="social-link"></a>
+                <div class="icon">
+                    <i class="fa-brands fa-facebook-messenger"></i>
+                </div>
+            </li>
+            <li class="social-item">
+                <a href="#" class="social-link"></a>
+                <div class="icon">
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+            </li>
+        </ul>
+    </div>
+
+    @Html.Partial("_SearchModal")
+    @Html.Partial("_LoginModal")
+    @Html.Partial("_RegisterModal")
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/sakura-js@1.1.1/dist/sakura.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <script>
+        window.loginStatus = "@(TempData["LoginStatus"] ?? "")";
+    </script>
+    <script src="@Url.Content("~/Content/assets/js/script.js")"></script>
+    <script src="@Url.Content("~/Content/assets/js/slider.js")"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

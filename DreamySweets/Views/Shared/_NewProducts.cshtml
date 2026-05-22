@@ -1,0 +1,55 @@
+﻿@model IEnumerable<DreamySweets.Models.Product>
+
+<section id="new-products" class="products py-5">
+    <div class="main-container">
+        <h2 class="section-title fw-bold mb-5">Sản Phẩm Mới</h2>
+        <div class="container swiper">
+            <div class="card-wrapper">
+                <ul class="card-list swiper-wrapper">
+                    @foreach (var item in Model)
+                    {
+                        <li class="card-item swiper-slide">
+                            <a href="@Url.Action("Details", "Products", new { id = item.ProductId })" class="card-link">
+                                <img class="card-image" src="@Url.Content("~/Content/assets/img/" + item.MainImage)" alt="@item.ProdName" />
+
+                                <div class="card-content">
+                                    <div class="badge-row">
+                                        <span class="badge-soft badge-new">New</span>
+                                        @if (item.Categories.Any(c => c.CategoryId == 26))
+                                        {
+                                            <span class="badge-soft badge-hot">Hot</span>
+                                        }
+
+                                        <span class="badge-text category-bakery">
+                                            🍰 @(item.Categories.FirstOrDefault(c => c.GroupId == 1)?.CatName ?? "Bánh")
+                                        </span>
+                                    </div>
+
+                                    <h3 class="product-title">@item.ProdName</h3>
+
+                                    <div class="product-price-group product-sale">
+                                        @if (item.OriginalPrice > item.Price)
+                                        {
+                                            <span class="original-price price-old">@String.Format("{0:0,0}₫", item.OriginalPrice)</span>
+                                        }
+                                        <span class="sale-price">@String.Format("{0:0,0}₫", item.Price)</span>
+                                    </div>
+
+                                    <div class="anime-character">
+                                        <img src="@Url.Content("~/Content/assets/img/" + item.ReviewImage)" alt="Chibi" />
+                                    </div>
+                                    <div class="speech-bubble line-clamp line-3">
+                                        @(item.ReviewText ?? "Hương vị mới lạ, thử ngay nhé! ✨")
+                                    </div>
+                                </div>
+                            </a>
+                        </li>
+                    }
+                </ul>
+                <div class="swiper-pagination"></div>
+                <div class="swiper-slide-button swiper-button-prev"></div>
+                <div class="swiper-slide-button swiper-button-next"></div>
+            </div>
+        </div>
+    </div>
+</section>
